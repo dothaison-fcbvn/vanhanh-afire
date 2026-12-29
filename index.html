@@ -47,7 +47,7 @@
 if (location.protocol === 'http:' && location.hostname !== 'localhost') location.replace('https://' + location.host + location.pathname + location.search);
 // ===== Cấu hình: link chính app Vận hành (Apps Script) =====
 var APP_URL = 'https://script.google.com/a/macros/afire.vn/s/AKfycbymxrEYC4hGNge5G9YNNeMwqLJpXTgATbgZTAK91QGRwU3nrDqgplAxkQ2yCkqV0ABA/exec';
-var CHO_TOI_DA = 45000;   // ms chờ app báo "đã sẵn sàng" trước khi hiện nút dự phòng
+var CHO_TOI_DA = 20000;   // ms chờ app báo "đã sẵn sàng" trước khi hiện nút dự phòng
 // ===========================================================
 var q = new URLSearchParams(location.search);
 if (q.get('app')) APP_URL = q.get('app');           // để thử bản khác: ?app=<link exec>
