@@ -64,6 +64,14 @@ function mo(){
   document.getElementById('bar').classList.remove('hidden'); msg.textContent = 'Đang mở app…';
   if (!APP_URL) { hong('App Vận hành A-Fire đang được dựng, chưa có link. Vui lòng quay lại sau.'); btns.classList.remove('show'); return; }
   if (!navigator.onLine) { hong('Máy đang không có mạng. Bật wifi/4G rồi bấm <b>Thử lại</b>.'); return; }
+  // 29/12: điện thoại mở thẳng trang app (không qua khung) – tránh kẹt "Đang mở app…" do trình duyệt chặn đăng nhập/cookie trong khung.
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !q.get('khung')) {
+    msg.textContent = 'Đang mở app…';
+    setTimeout(function(){ location.replace(APP_URL); }, 300);
+    clearTimeout(timer);
+    timer = setTimeout(function(){ hong('Chưa mở được app.<br>Bấm <b>Đăng nhập @afire.vn</b>, đăng nhập tài khoản công ty (không dùng Gmail cá nhân).<br><small>Nếu đang mở từ Zalo: bấm ⋮ góc trên → <b>Mở trong Chrome</b> rồi làm lại.</small>'); }, 10000);
+    return;
+  }
   f.src = APP_URL;
   clearTimeout(timer);
   timer = setTimeout(function(){
