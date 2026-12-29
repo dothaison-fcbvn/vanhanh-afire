@@ -38,7 +38,7 @@
   <div id="msg">Đang mở app…</div>
   <div class="btns" id="btns">
     <button id="reload">Thử lại</button>
-    <a class="btn ghost" id="open" href="#" target="_self">Mở bằng trình duyệt</a>
+    <a class="btn ghost" id="open" href="#" target="_top">Đăng nhập @afire.vn</a>
   </div>
 </div>
 <iframe id="app" title="Vận hành A-Fire" allow="geolocation; camera; microphone; clipboard-read; clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -47,7 +47,7 @@
 if (location.protocol === 'http:' && location.hostname !== 'localhost') location.replace('https://' + location.host + location.pathname + location.search);
 // ===== Cấu hình: link chính app Vận hành (Apps Script) =====
 var APP_URL = 'https://script.google.com/a/macros/afire.vn/s/AKfycbymxrEYC4hGNge5G9YNNeMwqLJpXTgATbgZTAK91QGRwU3nrDqgplAxkQ2yCkqV0ABA/exec';
-var CHO_TOI_DA = 20000;   // ms chờ app báo "đã sẵn sàng" trước khi hiện nút dự phòng
+var CHO_TOI_DA = 15000;   // ms chờ app báo "đã sẵn sàng" trước khi hiện nút dự phòng
 // ===========================================================
 var q = new URLSearchParams(location.search);
 if (q.get('app')) APP_URL = q.get('app');           // để thử bản khác: ?app=<link exec>
@@ -57,7 +57,7 @@ var ok = false, timer;
 // Mở qua trang đăng nhập Google, gợi ý sẵn tài khoản @afire.vn (máy chỉ có Gmail cá nhân thì Google báo "Không tìm thấy trang").
 var LOGIN_URL = 'https://accounts.google.com/AccountChooser?hd=afire.vn&continue=' + encodeURIComponent(APP_URL);
 document.getElementById('open').href = LOGIN_URL;
-function xong(){ if (ok) return; ok = true; sessionStorage.removeItem('afire_da_chuyen'); clearTimeout(timer); sp.classList.add('hidden'); }
+function xong(){ if (ok) return; ok = true;  clearTimeout(timer); sp.classList.add('hidden'); }
 function hong(t){ if (ok) return; document.getElementById('bar').classList.add('hidden'); msg.innerHTML = t; btns.classList.add('show'); }
 function mo(){
   ok = false; sp.classList.remove('hidden'); btns.classList.remove('show');
@@ -68,14 +68,8 @@ function mo(){
   clearTimeout(timer);
   timer = setTimeout(function(){
     // Thường do máy chưa đăng nhập tài khoản @afire.vn: trang đăng nhập Google không hiện được trong khung.
-    // Tự chuyển hẳn sang trang app (1 lần mỗi phiên) để Google hiện màn hình đăng nhập.
-    if (!sessionStorage.getItem('afire_da_chuyen')) {
-      sessionStorage.setItem('afire_da_chuyen', '1');
-      msg.innerHTML = 'Đang chuyển sang trang đăng nhập Google…<br>Chọn hoặc đăng nhập <b>tài khoản công ty @afire.vn</b>.';
-      setTimeout(function(){ location.href = LOGIN_URL; }, 1500);
-      return;
-    }
-    hong('Chưa mở được app trong khung.<br>Bấm <b>Mở bằng trình duyệt</b> rồi đăng nhập <b>tài khoản công ty @afire.vn</b> (không dùng Gmail cá nhân).');
+    // Không tự chuyển trang (có trình duyệt trong Zalo/Facebook chặn); để người dùng bấm nút.
+    hong('Chưa mở được app.<br>Bấm <b>Đăng nhập @afire.vn</b>, đăng nhập tài khoản công ty (không dùng Gmail cá nhân).<br><small>Nếu đang mở từ Zalo: bấm ⋮ góc trên → <b>Mở trong Chrome</b> rồi làm lại.</small>');
   }, CHO_TOI_DA);
 }
 window.addEventListener('message', function(e){
