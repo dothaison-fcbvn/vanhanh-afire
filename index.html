@@ -54,7 +54,9 @@ if (q.get('app')) APP_URL = q.get('app');           // để thử bản khác: 
 var f = document.getElementById('app'), sp = document.getElementById('splash');
 var msg = document.getElementById('msg'), btns = document.getElementById('btns');
 var ok = false, timer;
-document.getElementById('open').href = APP_URL;
+// Mở qua trang đăng nhập Google, gợi ý sẵn tài khoản @afire.vn (máy chỉ có Gmail cá nhân thì Google báo "Không tìm thấy trang").
+var LOGIN_URL = 'https://accounts.google.com/AccountChooser?hd=afire.vn&continue=' + encodeURIComponent(APP_URL);
+document.getElementById('open').href = LOGIN_URL;
 function xong(){ if (ok) return; ok = true; sessionStorage.removeItem('afire_da_chuyen'); clearTimeout(timer); sp.classList.add('hidden'); }
 function hong(t){ if (ok) return; document.getElementById('bar').classList.add('hidden'); msg.innerHTML = t; btns.classList.add('show'); }
 function mo(){
@@ -70,7 +72,7 @@ function mo(){
     if (!sessionStorage.getItem('afire_da_chuyen')) {
       sessionStorage.setItem('afire_da_chuyen', '1');
       msg.innerHTML = 'Đang chuyển sang trang đăng nhập Google…<br>Chọn hoặc đăng nhập <b>tài khoản công ty @afire.vn</b>.';
-      setTimeout(function(){ location.href = APP_URL; }, 1500);
+      setTimeout(function(){ location.href = LOGIN_URL; }, 1500);
       return;
     }
     hong('Chưa mở được app trong khung.<br>Bấm <b>Mở bằng trình duyệt</b> rồi đăng nhập <b>tài khoản công ty @afire.vn</b> (không dùng Gmail cá nhân).');
