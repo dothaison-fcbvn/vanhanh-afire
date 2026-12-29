@@ -55,7 +55,7 @@ var f = document.getElementById('app'), sp = document.getElementById('splash');
 var msg = document.getElementById('msg'), btns = document.getElementById('btns');
 var ok = false, timer;
 document.getElementById('open').href = APP_URL;
-function xong(){ if (ok) return; ok = true; clearTimeout(timer); sp.classList.add('hidden'); }
+function xong(){ if (ok) return; ok = true; sessionStorage.removeItem('afire_da_chuyen'); clearTimeout(timer); sp.classList.add('hidden'); }
 function hong(t){ if (ok) return; document.getElementById('bar').classList.add('hidden'); msg.innerHTML = t; btns.classList.add('show'); }
 function mo(){
   ok = false; sp.classList.remove('hidden'); btns.classList.remove('show');
@@ -65,7 +65,15 @@ function mo(){
   f.src = APP_URL;
   clearTimeout(timer);
   timer = setTimeout(function(){
-    hong('App mở chậm hoặc trình duyệt chặn đăng nhập trong khung.<br>Bấm <b>Mở bằng trình duyệt</b> để dùng tiếp (đăng nhập tài khoản công ty A-Fire).');
+    // Thường do máy chưa đăng nhập tài khoản @afire.vn: trang đăng nhập Google không hiện được trong khung.
+    // Tự chuyển hẳn sang trang app (1 lần mỗi phiên) để Google hiện màn hình đăng nhập.
+    if (!sessionStorage.getItem('afire_da_chuyen')) {
+      sessionStorage.setItem('afire_da_chuyen', '1');
+      msg.innerHTML = 'Đang chuyển sang trang đăng nhập Google…<br>Chọn hoặc đăng nhập <b>tài khoản công ty @afire.vn</b>.';
+      setTimeout(function(){ location.href = APP_URL; }, 1500);
+      return;
+    }
+    hong('Chưa mở được app trong khung.<br>Bấm <b>Mở bằng trình duyệt</b> rồi đăng nhập <b>tài khoản công ty @afire.vn</b> (không dùng Gmail cá nhân).');
   }, CHO_TOI_DA);
 }
 window.addEventListener('message', function(e){
