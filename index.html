@@ -66,8 +66,16 @@ function mo(){
   if (!navigator.onLine) { hong('Máy đang không có mạng. Bật wifi/4G rồi bấm <b>Thử lại</b>.'); return; }
   // 29/12: điện thoại mở thẳng trang app (không qua khung) – tránh kẹt "Đang mở app…" do trình duyệt chặn đăng nhập/cookie trong khung.
   if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !q.get('khung')) {
+    // 31/12: Zalo/Facebook/Messenger chặn đăng nhập Google trong trình duyệt riêng của chúng → nhắc mở bằng Chrome, không tự chuyển.
+    if (/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//i.test(navigator.userAgent)) {
+      clearTimeout(timer);
+      hong('Đang mở trong Zalo/Facebook nên Google chặn đăng nhập.<br>Bấm <b>⋮</b> (góc trên bên phải) → <b>Mở trong Chrome</b> (iPhone: <b>Mở bằng Safari</b>).');
+      return;
+    }
+    // Qua trang chọn tài khoản của Google, chỉ nhận tài khoản @afire.vn: máy đã đăng nhập @afire.vn thì Google tự chuyển thẳng vào app;
+    // máy chỉ có Gmail cá nhân thì hiện ô đăng nhập @afire.vn (trước đây vào thẳng app sẽ gặp "Không tìm thấy trang").
     msg.textContent = 'Đang mở app…';
-    setTimeout(function(){ location.replace(APP_URL); }, 300);
+    setTimeout(function(){ location.replace(LOGIN_URL); }, 300);
     clearTimeout(timer);
     timer = setTimeout(function(){ hong('Chưa mở được app.<br>Bấm <b>Đăng nhập @afire.vn</b>, đăng nhập tài khoản công ty (không dùng Gmail cá nhân).<br><small>Nếu đang mở từ Zalo: bấm ⋮ góc trên → <b>Mở trong Chrome</b> rồi làm lại.</small>'); }, 10000);
     return;

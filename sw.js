@@ -1,5 +1,5 @@
 // Service worker tối giản: lưu vỏ app để mở nhanh; dữ liệu luôn lấy từ mạng (Apps Script).
-var V = 'afire-vo-v4';
+var V = 'afire-vo-v5';
 var VO = ['./', 'index.html', 'manifest.webmanifest', 'icons/logo.png', 'icons/favicon-64.png', 'icons/icon-192.png'];
 self.addEventListener('install', function(e){ e.waitUntil(caches.open(V).then(function(c){ return c.addAll(VO); })); self.skipWaiting(); });
 self.addEventListener('activate', function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k !== V; }).map(function(k){ return caches.delete(k); })); })); self.clients.claim(); });
